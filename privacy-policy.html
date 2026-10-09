@@ -282,20 +282,20 @@
       <h1>Privacy Policy &amp; Data Protection Declaration</h1>
       
       <div class="metadata-line">
-        <span><strong>Effective Date:</strong> August 11, 2026</span>
+        <span><strong>Effective Date:</strong> October 9, 2026</span>
         <span><strong>Application:</strong> DevCheck</span>
         <span><strong>Developer:</strong> HxBreak</span>
       </div>
 
       <section>
-        <h2>I. Solemn Commitment to Absolute Local Execution</h2>
+        <h2>I. Local Diagnostics and Optional Integrity Verification</h2>
         <p>
-          <strong>DevCheck is architected upon a strict, uncompromising premise: all data remains exclusively on your physical device.</strong> 
-          The application does not collect, record, transmit, share, or sell any personal information or device telemetry. 
-          No cloud infrastructure is utilized, and no remote analytical, tracking, or advertising modules exist within the software.
+          <strong>DevCheck reads and displays diagnostic information on your device.</strong>
+          The application does not sell your information or upload the displayed diagnostic fields. Sensor charts are processed in memory, and samples are recorded locally only after you start a recording, as explained below. If you run the optional Integrity check, Google Play processes app and device security signals. The encrypted token is sent to the DevCheck verification server for one-time decoding; it is not retained.
+          The production Standard flavor uses the DevCheck verification server for this optional check. The debug-only Classic flavor requests a token from Google Play and decrypts and verifies it on the Android device, without sending the token or verdict to the DevCheck server. No analytics, tracking or advertising modules are included.
         </p>
         <p>
-          Under the Google Play Developer Policy and standard international data privacy regulations, <em>data collection</em> is formally defined as the transmission of information from a user's terminal to an external environment. Because all diagnostic computations occur purely in volatile local memory without outbound network capabilities, DevCheck conducts no data collection.
+          DevCheck reads and processes diagnostic information on your device. It uses memory and private local storage for the features described in this policy. We do not receive the displayed diagnostic fields. The optional Integrity verdict is processed ephemerally by the DevCheck server for security and returned to the app.
         </p>
       </section>
 
@@ -334,7 +334,7 @@
               </tr>
               <tr>
                 <td><strong>Operating System</strong></td>
-                <td>Android release version, API level, build fingerprint, Linux kernel version, security patch level.</td>
+                <td>Android release version, API level, build ID, build type, codename, page size and security patch level.</td>
                 <td><span class="status-badge">Local Read-Only</span></td>
               </tr>
               <tr>
@@ -349,18 +349,23 @@
               </tr>
               <tr>
                 <td><strong>Battery Metrics</strong></td>
-                <td>Charge level, health condition, voltage, thermal status, battery technology, charging source.</td>
+                <td>Charge level, health condition, voltage, temperature and charging status.</td>
                 <td><span class="status-badge">Local Read-Only</span></td>
               </tr>
               <tr>
                 <td><strong>Display Hardware</strong></td>
-                <td>Physical screen resolution, logical density (DPI), refresh rate, HDR capability.</td>
+                <td>Screen resolution, logical density (DPI), scaled density and refresh rate.</td>
                 <td><span class="status-badge">Local Read-Only</span></td>
               </tr>
               <tr>
                 <td><strong>Network Interface</strong></td>
                 <td>Interface status, connection medium (cellular/Wi-Fi), local IP routing address.</td>
                 <td><span class="status-badge">Local Diagnostic</span></td>
+              </tr>
+              <tr>
+                <td><strong>Sensors</strong></td>
+                <td>Available sensor names, vendors and capabilities; pose and magnetic heading; supported acceleration, rotation, magnetic field, gravity, light, proximity, pressure, temperature and humidity readings. Availability depends on the phone.</td>
+                <td><span class="status-badge">Local Processing &amp; Cache</span></td>
               </tr>
               <tr>
                 <td><strong>Wi-Fi Parameters</strong></td>
@@ -379,11 +384,11 @@
         </p>
         <ul>
           <li>
-            <strong>Normal Permissions:</strong> The application declares <code>ACCESS_NETWORK_STATE</code> solely to ascertain the active connectivity type on the device. This does not allow network communications or access to private personal data.
+            <strong>Normal Permissions:</strong> Android automatically grants <code>ACCESS_NETWORK_STATE</code> and <code>ACCESS_WIFI_STATE</code> to read connection status and Wi-Fi information. It also grants <code>INTERNET</code> for the optional, user-initiated Play Integrity check.
           </li>
           <li>
             <strong>Sensitive Runtime Permission (Location):</strong> In compliance with the Android security framework, reading precise Wi-Fi access point identifiers (SSID and BSSID) is gated behind <code>ACCESS_FINE_LOCATION</code>. 
-            DevCheck never requests this permission during installation or launch. It is queried solely when the user intentionally navigates to the Wi-Fi inspection interface.
+            The app declares both <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code>. A runtime request occurs only after you tap <strong>Allow</strong> in the optional Wi-Fi disclosure, not simply by opening the page. Approximate-only permission or disabled system location services may leave identifiers unavailable. DevCheck does not obtain GPS coordinates, track location or request background location.
           </li>
           <li>
             <strong>Pre-Prompt Prominent Disclosure:</strong> Prior to invoking any platform permission dialog, an explicit explanation is presented detailing the purpose of the inquiry.
@@ -400,10 +405,10 @@
           In accordance with Google Play's Data Safety declaration mandates, DevCheck certifies the following responses within the Play Console:
         </p>
         <ul>
-          <li><strong>Does the app collect or share any user data?</strong> &mdash; <strong>No</strong>. Per official guidelines, on-device data access that is never transmitted off the user's terminal constitutes local processing, not collection.</li>
-          <li><strong>Is data encrypted in transit?</strong> &mdash; <strong>Not Applicable</strong> (no data is transmitted off the terminal).</li>
+          <li><strong>Does the app collect or share any user data?</strong> &mdash; Displayed diagnostic fields remain local. The production Integrity flow sends a token to the DevCheck server for ephemeral security processing. The Play Console declaration must account for that flow and the Play Integrity SDK.</li>
+          <li><strong>Is data encrypted in transit?</strong> &mdash; <strong>Yes</strong>. The optional Integrity request uses HTTPS with Google Play and the DevCheck server.</li>
           <li><strong>Does the app provide a mechanism for users to request data deletion?</strong> &mdash; <strong>Not Applicable</strong> (no records exist remotely). Deletion of the app from the terminal erases all localized configurations.</li>
-          <li><strong>Third-Party Sharing:</strong> Zero user or device data is shared with any third party, government entity, or advertising syndicate.</li>
+          <li><strong>Integrity Processing:</strong> Google Play and the DevCheck verification server process the token and verdict only when the user runs the optional check. The server does not store the token or verdict in a database. DevCheck does not sell diagnostic data or share it with advertisers. Other apps on the device can explicitly request a check and read the latest decoded verdict and execution status through the public content provider; the encrypted token is not exposed.</li>
         </ul>
       </section>
 
@@ -414,24 +419,38 @@
         </p>
         <ol>
           <li>The user's explicit consent state preferences regarding optional diagnostic modules.</li>
-          <li>Theme and aesthetic display preferences.</li>
+          <li>Whether the introductory privacy notice has been acknowledged.</li>
+          <li>The latest successful decoded Integrity response and the latest check status in private app storage. A successful check replaces the response; a failed check retains the previous response. Clearing app data or uninstalling removes both.</li>
+          <li>Sensor samples and their timestamps in a compact binary cache with a local index, used by Live data. Pose uses live readings to display orientation; Hardware lists sensor capabilities.</li>
         </ol>
         <p>
-          All stored state is sandboxed within private application storage. Uninstalling the application completely purges all associated records through standard operating system cleanup.
+          Live charts sample sensors only while Live data is active and the screen is resumed. Binary recording begins only when you tap <strong>Start recording</strong>. Recording can be paused independently while charts remain live. Switching tabs, leaving the screen or putting the app in the background stops sampling and automatically pauses an active recording; previously queued samples may finish writing. There is no background recording service.
+        </p>
+        <p>
+          Charts retain up to ten minutes in memory and offer 3-, 5- and 10-minute viewing windows. Completed recording sessions are stored in the app's private temporary cache and can remain across process restarts. They remain until you delete them, clear the app cache or data, uninstall the app, or Android evicts temporary cache files. The cache is not cloud-backed or intended as permanent storage.
+        </p>
+        <p>
+          To erase a completed recording, tap its delete button in Live data. <strong>Clear</strong> resets the current chart and unfinished recording cache but does not delete completed sessions. Android Settings &rarr; Apps &rarr; DevCheck &rarr; Storage &rarr; Clear cache removes all cached recordings. Clearing app storage also resets consent and onboarding choices; uninstalling removes app-local data. The app disables Android automatic backup. Private app storage is protected by Android's sandbox; the binary format is not an additional encryption layer.
+        </p>
+        <p>
+          When you tap <strong>Export</strong>, DevCheck collects the device-information fields currently available to the app and writes a UTF-8 text file only to the location you choose in Android's system file picker. Consent-protected fields are omitted unless you have already allowed access. The exported copy is outside the app's private storage and is thereafter managed by you and the selected storage provider.
+        </p>
+        <p>
+          In-app Settings &rarr; Data access &rarr; Revoke stops optional Wi-Fi access through the app. To revoke the Android location permission itself, use Android Settings &rarr; Apps &rarr; DevCheck &rarr; Permissions. Denying it does not disable the other diagnostic pages. IP addresses and Wi-Fi identifiers can identify a network, and motion readings can reveal device activity; review any screenshots you choose to share.
         </p>
       </section>
 
       <section>
         <h2>VII. Children&rsquo;s Privacy</h2>
         <p>
-          DevCheck does not target, market to, or knowingly solicit interaction from children under the age of 13 (or the applicable statutory threshold in relevant jurisdictions). As a zero-collection tool, no personal data from minors or any other individuals is ever accepted or preserved.
+          DevCheck is not directed at children. We do not receive personal information from children or other users; the local processing described above applies to everyone who uses the app.
         </p>
       </section>
 
       <section>
         <h2>VIII. Amendments &amp; Notifications</h2>
         <p>
-          Should any structural amendment to this policy occur, the updated document will be published immediately to this canonical location with a revised effective date. Given that the software maintains no external communication channels, material changes regarding permission handling will be communicated via in-app presentation upon upgrade.
+          We will update this page and its effective date when the app's data practices change. The app does not fetch policy updates automatically; you can review the latest policy on this website.
         </p>
       </section>
 
@@ -442,8 +461,10 @@
         </p>
         <p>
           <strong>Developer &amp; Maintainer:</strong> HxBreak<br>
-          <strong>Canonical Repository:</strong> <a href="https://github.com/HxBreak" target="_blank" rel="noopener noreferrer">https://github.com/HxBreak</a>
+          <strong>Developer Profile:</strong> <a href="https://github.com/HxBreak" target="_blank" rel="noopener noreferrer">https://github.com/HxBreak</a><br>
+          <strong>Privacy Inquiries:</strong> Use the developer contact listed on DevCheck's Google Play listing. Please do not post private sensor readings or network identifiers in public GitHub discussions.
         </p>
+        <p>This policy describes the Android application. Opening this GitHub Pages website or an external link involves your browser contacting that hosting provider; the provider's own privacy policy applies to those requests.</p>
       </section>
 
       <footer>
